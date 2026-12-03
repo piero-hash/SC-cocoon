@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kate Sykes × Cocoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal thank-you to a returning client, calm and elegant
+   IDEA: a private sneak peek of her Instagram post before it goes live
+   PICTURE: the reel itself, inside an Instagram-style post frame
+   COLOUR and TYPE: Cocoon black and white, soft warm ground, Inter
+   LAYOUT: note on the left, post on the right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121110);--paper:light-dark(#ffffff,#1c1b1a);--ink:light-dark(#111,#f2f0ed);--muted:light-dark(#6d6a66,#a8a49f);--line:light-dark(#e6e2dd,#2e2c2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+header{padding:22px max(5vw,16px);display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line)}
+.wm{font-size:26px;font-weight:700;letter-spacing:-.04em}
+header span{color:var(--muted);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,5vw,72px);align-items:start}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:17px;max-width:34em;margin:0 0 26px}
+.date{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 22px;max-width:420px}
+.cal{flex:none;width:58px;border-radius:10px;overflow:hidden;text-align:center;border:1px solid var(--line)}
+.cal b{display:block;background:var(--ink);color:var(--bg);font-size:12px;padding:3px 0;font-weight:600}
+.cal i{display:block;font-style:normal;font-size:26px;font-weight:700;padding:4px 0}
+.date p{margin:0;font-size:15px}.date small{color:var(--muted);font-size:13px}
+.note{color:var(--muted);font-size:15px;max-width:34em}
+.note a{color:var(--ink)}
+.post{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:34px;height:34px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);flex:none}
+.av div{width:100%;height:100%;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:700;font-size:12px;border:2px solid var(--paper)}
+.ph b{font-size:14px}.ph small{display:block;color:var(--muted);font-size:12px}
+video{display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+.cap{padding:14px 16px 18px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.cap b{font-weight:600}
+.tags{color:light-dark(#00376b,#8ab4f8)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 40px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><span class="wm">cocoon</span><span>Community Makers</span></header>
+<main>
+  <section>
+    <h1>Kate, your Community Makers feature is ready</h1>
+    <p class="lead">Here's a first look at your video from the Marie Oliver holiday collection shoot at Casa Joy, and the caption that goes with it.</p>
+    <div class="date">
+      <div class="cal"><b>DEC</b><i>9</i></div>
+      <div><p><strong>Going live Wednesday, December 9</strong></p><small>Instagram, TikTok and LinkedIn · @cocoonflexspaces</small></div>
+    </div>
+    <p class="note">We'll tag you and Marie Oliver in the post. If you'd like any change before it goes live, just reply to Piero's email.</p>
+  </section>
+  <article class="post" aria-label="Instagram post preview">
+    <div class="ph"><div class="av"><div>C</div></div><div><b>cocoonflexspaces</b><small>Casa Joy · Murray Hill, NYC</small></div></div>
+    <video src="media/kate.mp4" poster="media/kate_cover.jpg" controls playsinline preload="metadata"></video>
+    <div class="cap"><b>cocoonflexspaces</b> <span id="cap"></span></div>
+  </article>
+</main>
+<footer>Preview for Kate Sykes · Cocoon Flex Spaces</footer>
+<script>
+{
+const caption = "#CocoonCommunity | Meet Kate Sykes, producer for women's contemporary fashion brand Marie Oliver.\n\nFor their holiday collection shoot, the Marie Oliver team came back to Cocoon for a second time, this time at Casa Joy, a five-story Murray Hill townhouse full of art and color.\n\n“This is our second time booking a location through Cocoon Flex Spaces and I absolutely love working with this team.”\n\nAnd why Casa Joy? “This townhouse was just the perfect backdrop for our brand that is so fun and playful and full of color.” — Kate S.\n\nThank you, Kate, for choosing Cocoon again. We love being part of what you create!\n\n📍 #CasaJoy | Murray Hill, NYC\n💡 Ideal for #Productions, #Photoshoot & #PrivateEvents\n\n#CocoonCommunity #CommunityMakers #MarieOliver #NYCPhotoshootLocation #FashionProduction";
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cap').innerHTML = esc(caption).replace(/#[A-Za-z]+/g, m => '<span class="tags">' + m + '</span>');
+}
+</script>
+</body>
+</html>
